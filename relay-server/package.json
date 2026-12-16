@@ -1,0 +1,12 @@
+{
+  "name": "jeel-wireless-relay",
+  "version": "1.0.0",
+  "description": "Cross-network encrypted WebSocket relay server for JEEL WIRELESS PC",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

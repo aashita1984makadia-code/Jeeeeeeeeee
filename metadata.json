@@ -1,0 +1,6 @@
+{
+  "name": "JEEL Wireless",
+  "description": "JEEL WIRELESS PC – Universal Device Control ecosystem for wireless keyboard, touchpad mouse, TV remote, clipboard sync, and multi-device receiver control across Android, Android TV, Windows, Linux, macOS, and Web.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

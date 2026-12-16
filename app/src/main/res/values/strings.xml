@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">JEEL Wireless</string>
+    <string name="app_subtitle">Universal Device Control</string>
+    <string name="accessibility_service_description">Enables JEEL Wireless Receiver Mode to perform remote D-pad, Back, Home, touch, scroll, and text input actions on this Android phone, tablet, or TV when paired with a trusted controller.</string>
+    <string name="ime_service_name">JEEL Remote Keyboard</string>
+    <string name="receiver_notification_channel">JEEL Receiver Service</string>
+    <string name="receiver_notification_title">JEEL Wireless Receiver Active</string>
+</resources>

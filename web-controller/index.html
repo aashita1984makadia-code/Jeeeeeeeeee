@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>JEEL WIRELESS PC – Web Controller</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="badge">JEEL WIRELESS PC</span>
+      <h1>Universal Web Controller</h1>
+    </div>
+    <div class="topbar-actions">
+      <span id="statusPill" class="pill offline">OFFLINE</span>
+      <button id="themeToggleBtn" class="btn-secondary" type="button">Light Mode</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Connection Card -->
+    <section class="card">
+      <h2>Target Connection (LAN WebSocket or Internet Relay)</h2>
+      <div class="grid-form">
+        <label>
+          Host / Relay URL
+          <input id="hostInput" type="text" placeholder="192.168.1.10 or wss://relay..." />
+        </label>
+        <label>
+          WS Port
+          <input id="portInput" type="number" value="47891" />
+        </label>
+        <label>
+          Pairing PIN
+          <input id="pinInput" type="password" placeholder="6-digit PIN" />
+        </label>
+        <label>
+          Relay Room (Optional)
+          <input id="roomInput" type="text" placeholder="JEEL-ROOM" />
+        </label>
+      </div>
+      <div class="row-actions">
+        <label class="checkbox-label">
+          <input id="encryptToggle" type="checkbox" checked />
+          AES-256-GCM Encryption
+        </label>
+        <button id="connectBtn" class="btn-primary" type="button">Connect &amp; Authenticate</button>
+        <button id="disconnectBtn" class="btn-danger" type="button" disabled>Disconnect</button>
+      </div>
+      <p id="telemetryLine" class="mono-note">Latency: -- ms | Target Battery: --%</p>
+    </section>
+
+    <!-- Mode Tabs -->
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="touchpad" type="button">Touchpad Mouse</button>
+      <button class="tab" data-tab="keyboard" type="button">Keyboard &amp; Text</button>
+      <button class="tab" data-tab="tv" type="button">TV Remote</button>
+      <button class="tab" data-tab="diagnostics" type="button">Diagnostics</button>
+    </nav>
+
+    <!-- Touchpad Panel -->
+    <section id="tab-touchpad" class="card tab-panel active">
+      <div class="touchpad-wrap">
+        <div id="touchpadSurface" class="touchpad">
+          <span>PRECISION TOUCHPAD</span>
+          <small>Drag to move • Tap to click • Double-tap for 2x click</small>
+        </div>
+        <div id="scrollRail" class="scroll-rail">SCROLL</div>
+      </div>
+      <div class="mouse-buttons">
+        <button id="leftClickBtn" class="btn-secondary" type="button">Left Click</button>
+        <button id="midClickBtn" class="btn-secondary" type="button">Middle</button>
+        <button id="rightClickBtn" class="btn-secondary" type="button">Right Click</button>
+        <button id="dragLockBtn" class="btn-secondary" type="button">Drag Lock: OFF</button>
+      </div>
+      <div class="slider-row">
+        <label>Sensitivity <input id="sensSlider" type="range" min="0.5" max="4" step="0.1" value="1.6" /></label>
+      </div>
+    </section>
+
+    <!-- Keyboard Panel -->
+    <section id="tab-keyboard" class="card tab-panel">
+      <div class="text-sender">
+        <input id="textInput" type="text" placeholder="Type text or paste clipboard to send..." />
+        <button id="sendTextBtn" class="btn-primary" type="button">Send Text</button>
+        <button id="pushClipBtn" class="btn-secondary" type="button">Push Clipboard</button>
+      </div>
+      <div class="modifier-row">
+        <button class="mod-key" data-mod="CTRL" type="button">CTRL</button>
+        <button class="mod-key" data-mod="ALT" type="button">ALT</button>
+        <button class="mod-key" data-mod="SHIFT" type="button">SHIFT</button>
+        <button class="mod-key" data-mod="WIN" type="button">WIN</button>
+      </div>
+      <div id="keyboardGrid" class="keyboard-grid"></div>
+    </section>
+
+    <!-- TV Remote Panel -->
+    <section id="tab-tv" class="card tab-panel">
+      <div class="tv-grid">
+        <button class="tv-btn danger" data-tv="POWER" type="button">Power</button>
+        <button class="tv-btn" data-tv="UP" type="button">▲</button>
+        <button class="tv-btn" data-tv="MUTE" type="button">Mute</button>
+        <button class="tv-btn" data-tv="LEFT" type="button">◀</button>
+        <button class="tv-btn primary" data-tv="OK" type="button">OK</button>
+        <button class="tv-btn" data-tv="RIGHT" type="button">▶</button>
+        <button class="tv-btn" data-tv="BACK" type="button">Back</button>
+        <button class="tv-btn" data-tv="DOWN" type="button">▼</button>
+        <button class="tv-btn" data-tv="HOME" type="button">Home</button>
+      </div>
+      <div class="row-actions" style="margin-top:12px;">
+        <button class="btn-secondary" data-tv="VOL_DOWN" type="button">Vol -</button>
+        <button class="btn-secondary" data-tv="VOL_UP" type="button">Vol +</button>
+        <button class="btn-secondary" data-tv="PREV" type="button">Prev</button>
+        <button class="btn-primary" data-tv="PLAY_PAUSE" type="button">Play/Pause</button>
+        <button class="btn-secondary" data-tv="NEXT" type="button">Next</button>
+        <button class="btn-secondary" data-tv="MENU" type="button">Menu</button>
+      </div>
+    </section>
+
+    <!-- Diagnostics Panel -->
+    <section id="tab-diagnostics" class="card tab-panel">
+      <div class="row-actions" style="justify-content:space-between;">
+        <h3>Live WebSocket Protocol Log</h3>
+        <button id="clearLogBtn" class="btn-secondary" type="button">Clear</button>
+      </div>
+      <pre id="diagLog" class="diag-log"></pre>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
